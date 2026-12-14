@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asociación de Víctimas de Natalia</title>
+  <meta name="description" content="Asociación oficial (no oficial) de Víctimas de Natalia. Firma y únete." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="sello" aria-hidden="true">AVN</div>
+    <p class="fundacion" id="fundacion"></p>
+    <h1 id="nombre-asociacion">Asociación de Víctimas de Natalia</h1>
+    <p class="lema" id="lema"></p>
+
+    <div class="contador" aria-live="polite">
+      <span class="contador-num" id="contador">–</span>
+      <span class="contador-txt">víctimas ya se han unido</span>
+    </div>
+
+    <a href="#unete" class="btn">Únete a la causa</a>
+  </header>
+
+  <main>
+    <section class="bloque">
+      <h2>¿De qué trata?</h2>
+      <div class="texto" id="de-que-trata"></div>
+    </section>
+
+    <section class="bloque">
+      <h2>¿Por qué?</h2>
+      <div class="texto" id="por-que"></div>
+    </section>
+
+    <section class="bloque">
+      <h2>Objetivos</h2>
+      <div class="texto" id="objetivos"></div>
+    </section>
+
+    <section class="bloque formulario" id="unete">
+      <h2>Únete a la asociación</h2>
+      <p class="sub">Firma y pasa a formar parte oficialmente de las víctimas.</p>
+
+      <form id="form-firma" novalidate>
+        <label for="nombre">Nombre <span class="req">*</span></label>
+        <input type="text" id="nombre" name="nombre" maxlength="60" required autocomplete="name" />
+
+        <fieldset>
+          <legend>¿De qué la conoces? <span class="req">*</span></legend>
+          <div id="opciones-conoces" class="checks"></div>
+        </fieldset>
+
+        <label for="motivo">¿Por qué te quieres unir? <span class="opt">(opcional)</span></label>
+        <textarea id="motivo" name="motivo" rows="4" maxlength="500"></textarea>
+        <div class="contador-chars"><span id="chars">0</span>/500</div>
+
+        <!-- Trampa anti-bots: invisible para personas -->
+        <input type="text" name="web" id="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <button type="submit" class="btn" id="btn-enviar">Firmar</button>
+        <p class="mensaje" id="mensaje" role="status"></p>
+      </form>
+    </section>
+
+    <section class="bloque">
+      <h2>Muro de víctimas</h2>
+      <ul class="muro" id="muro">
+        <li class="vacio">Cargando firmas…</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Asociacióm de Víctimas de Natalia™ · 2026</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
